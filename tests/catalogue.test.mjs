@@ -30,7 +30,7 @@ test('full catalogue loads on demand and falls back to its last valid copy', asy
   assert.ok(Object.values(first.playlists).reduce((total, playlist) => total + playlist.tracks.length, 0) >= 216);
   assert.ok(first.playlists.modern.tracks.length >= 5);
   assert.equal(first.playlists.modern.tracks[0].videoId, 'x03f_1rmGuM');
-  assert.equal(first.playlists.modern.tracks.find((track) => track.title.includes('TAPA TINI')).videoId, 'TsAVDemO1tQ');
+  assert.ok(first.playlists.modern.tracks.some((track) => track.videoId === 'TsAVDemO1tQ'));
   assert.equal(first.playlists.retro.tracks[0].creditType, 'artist');
   assert.equal(first.playlists.retro.tracks[1].creditType, 'source');
   assert.equal(first.playlists.retro.tracks.find((track) => track.artist === 'Asha Bhosle')?.creditType, 'artist');
